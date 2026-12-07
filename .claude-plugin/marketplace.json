@@ -1,0 +1,12 @@
+{
+  "name": "linux-perf-debugging",
+  "description": "Linux performance debugging skill for AI coding agents, built on Brendan Gregg's public methods",
+  "owner": { "name": "007hacky007" },
+  "plugins": [
+    {
+      "name": "linux-perf-debugging",
+      "source": "./",
+      "description": "Diagnose slow or overloaded Linux servers, VMs, containers and Kubernetes the methodical way: triage, USE and TSA methods, perf, eBPF and flame graphs, and a root-cause report"
+    }
+  ]
+}

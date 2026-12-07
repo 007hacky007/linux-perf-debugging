@@ -1,0 +1,3 @@
+Root cause: too many threads for the CPUs. order-router now runs 96 worker threads (worker_threads=96 in /etc/order-router.conf) on 8 CPUs; each thread wants about half a CPU, so runnable threads far outnumber CPUs and each one waits in the run queue for milliseconds before it runs (run-queue latency, scheduler latency).
+Evidence expected: order-router's thread count (ps -L, /proc/PID/status Threads, or the config), CPUs saturated or nearly so, vmstat r far above 8, high involuntary context switches (pidstat -w), and run-queue latency itself (runqlat, /proc/PID/task/*/schedstat run delay, perf sched latency, or pidstat %wait).
+Fix: size the thread pool to about the CPU count (group 3).

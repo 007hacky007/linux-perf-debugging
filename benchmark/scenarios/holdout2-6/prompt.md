@@ -1,0 +1,1 @@
+quote-api's median latency has gone from about 2 ms to about 60 ms, and its p99 from about 3 ms to 80-100 ms (journalctl -u quote-api), while its request rate stayed at about 60 per second. The server's 8 CPUs are now 40-50% busy, yet quote-api itself uses only about 10% of one CPU. Find out where the time goes.

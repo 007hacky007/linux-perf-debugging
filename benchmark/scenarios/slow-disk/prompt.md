@@ -1,0 +1,1 @@
+The inventory-writer service on this server only manages a few dozen writes per second; it used to do thousands. The service writes its journal under /srv/inventory. CPU and memory look fine. Find out why.

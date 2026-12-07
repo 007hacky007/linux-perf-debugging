@@ -1,0 +1,1 @@
+The statement-gen container on this Docker host now produces only about 16 statements per second, and some jobs take 10 to 20 seconds or more (docker logs statement-gen). Before it was redeployed on Monday it did about 85 per second with the same 16 workers; the image and the code have not changed. The host's CPUs and memory are mostly idle. Find out why it is so slow.

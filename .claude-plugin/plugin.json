@@ -1,0 +1,10 @@
+{
+  "name": "linux-perf-debugging",
+  "version": "1.0.0",
+  "description": "Diagnose slow or overloaded Linux servers, VMs, containers and Kubernetes the methodical way: triage, USE and TSA methods, perf, eBPF and flame graphs, and a root-cause report",
+  "author": { "name": "007hacky007" },
+  "homepage": "https://github.com/007hacky007/linux-perf-debugging",
+  "repository": "https://github.com/007hacky007/linux-perf-debugging",
+  "license": "MIT",
+  "keywords": ["linux", "performance", "debugging", "observability", "ebpf", "bpftrace", "perf", "flame-graphs", "sre"]
+}

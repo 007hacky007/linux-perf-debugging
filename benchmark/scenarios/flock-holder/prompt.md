@@ -1,0 +1,1 @@
+invoice-api's p99 latency is about 4 seconds while its median is a millisecond or two; users see random requests hang for seconds (its log: journalctl -u invoice-api). CPU, memory, disk and network on this server all look idle, and invoice-api itself uses almost no CPU. Find what it is waiting for.

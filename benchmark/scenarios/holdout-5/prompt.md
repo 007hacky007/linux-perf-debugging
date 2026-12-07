@@ -1,0 +1,1 @@
+rates-gateway fetches FX rates from rates-api on 127.0.0.1:9300 for every page it builds. Most calls take about 10 ms, but p95 and p99 are just over one second, and a few calls take two (journalctl -u rates-gateway). rates-api's own log (journalctl -u rates-api) says it answers every request in about 3 ms, and the server is almost idle. Find out where the second goes.

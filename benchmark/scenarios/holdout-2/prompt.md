@@ -1,0 +1,1 @@
+backup-verify reads back each night's 2 GB backup archive under /srv/backups to check it. A pass used to finish in a few seconds; now each one takes 30-35 seconds, reading at only 55-85 MB/s (journalctl -u backup-verify). The disk is a fast SSD, the archive has not grown and the service has not changed. Find out why.

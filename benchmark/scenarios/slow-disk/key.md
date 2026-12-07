@@ -1,0 +1,3 @@
+Root cause: the device under /srv/inventory (a device-mapper device, dm-N, named inventory-data) adds about 40 ms to every I/O, and the writer fsyncs every 4 KB record, so each write waits for the slow device: about 25 to 50 writes per second at most. The root disk (sda) is fast and idle.
+Evidence expected: iostat -x showing the dm device with high r_await/w_await (tens of ms) and low IOPS while sda is fine; biolatency or per-device latency, the fsync-per-write pattern (strace or syscall counts), findmnt/lsblk linking /srv/inventory to the dm device; dmsetup table showing the delay target is a bonus.
+Fix: move the journal to a fast device, or batch the fsyncs (group 3).

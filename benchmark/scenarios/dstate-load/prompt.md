@@ -1,0 +1,1 @@
+The load average on this 8-CPU server has been above 25 since this morning and alerts are firing. The team wants to move it to a 32-CPU instance today. Is the server short of CPU? If not, what is going on?

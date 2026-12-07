@@ -1,0 +1,1 @@
+Since Thursday the geo-api container's median latency has risen from about 8 ms to 25-35 ms, and its p99 from about 20 ms to 80-300 ms (docker logs geo-api). Its request rate and its image have not changed. This Docker host has 8 CPUs and is almost 90% idle. Find out why.

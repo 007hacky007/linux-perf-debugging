@@ -1,0 +1,1 @@
+kv-cache, our single-threaded in-memory cache, answers most requests in about 0.08 ms, but its p99 latency is 35-70 ms and its slowest requests take about 100 ms (journalctl -u kv-cache); its clients time out at 50 ms. The request rate is steady at about 2,000 per second and the server is mostly idle. Find what stalls these requests.

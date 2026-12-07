@@ -1,0 +1,1 @@
+ledger-writer commits small records to disk all day. Most commits take a few milliseconds, but every so often commits stall for seconds and the upstream service times out (its log: journalctl -u ledger-writer). Between the stalls the server looks healthy. Find what causes the stalls.

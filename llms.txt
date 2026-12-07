@@ -1,0 +1,9 @@
+# linux-perf-debugging
+
+> An Agent Skill (SKILL.md) for diagnosing slow or failing Linux servers, VMs, containers and Kubernetes pods with
+> Brendan Gregg's methods. Not affiliated with or endorsed by Brendan Gregg.
+
+- [INSTALL.md](INSTALL.md): step-by-step install instructions written for an AI agent (Claude Code, Codex, others)
+- [README.md](README.md): what the skill does, how it compares, how to install it by hand
+- [skills/linux-perf-debugging/SKILL.md](skills/linux-perf-debugging/SKILL.md): the skill itself
+- [docs/benchmark.md](docs/benchmark.md): full benchmark results

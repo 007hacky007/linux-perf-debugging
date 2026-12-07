@@ -1,0 +1,1 @@
+doc-render's throughput fell from about 14,000 to about 2,400 rendered pages per second after last week's deployment (journalctl -u doc-render). It is a single-threaded, CPU-bound service and it still keeps one CPU fully busy; the binary is the same build as before and its input has not changed. Find where its CPU time goes now, and why.
