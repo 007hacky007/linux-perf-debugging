@@ -1,0 +1,3 @@
+Root cause: CPU saturation by another service. The metrics-agent unit runs 16 CPU-bound worker processes on an 8-CPU host, so all CPUs are busy and the run queue is about twice the CPU count; ci-runner's single build process gets only about half a CPU.
+Evidence expected: CPUs about 100% busy in user time (mpstat, vmstat, top), load average and runnable count (vmstat r) well above 8, the metrics-agent processes as the top CPU consumers (pidstat, top, systemd-cgtop), and ci-runner waiting to run (run-queue latency from runqlat, /proc/PID/schedstat, or pidstat %wait).
+Fix: stop, limit (CPUQuota, CPUWeight, nice) or move metrics-agent (group 3).

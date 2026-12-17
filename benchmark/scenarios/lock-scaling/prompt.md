@@ -1,0 +1,1 @@
+image-resizer was moved to this 8-CPU server and its worker_threads raised from 2 to 8 (/etc/image-resizer.conf), but its throughput stayed at about 660 tiles per second (journalctl -u image-resizer), the same as with 2 workers, and the server looks mostly idle. Why doesn't it scale with more threads and CPUs?

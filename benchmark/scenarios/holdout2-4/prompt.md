@@ -1,0 +1,1 @@
+Jobs that order-intake hands to dispatch-worker now wait a median of about 25 ms, and up to about 50 ms, before they are dispatched (journalctl -u dispatch-worker); last month the median wait was about 0.6 ms and p99 about 1 ms. The job rate (about 190 per second) has not changed, dispatch-worker uses almost no CPU, and the server is more than 99% idle. Find what delays the jobs.

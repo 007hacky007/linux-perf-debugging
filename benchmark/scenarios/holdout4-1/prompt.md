@@ -1,0 +1,1 @@
+doc-search's median query latency has gone from about 0.35 ms to about 1.7 ms, and its p99 from under 1 ms to 2.5 ms and more (journalctl -u doc-search), at an unchanged 300 queries per second. Its 5 GB index under /srv/docsearch has always been served from memory on this 16 GB server, and neither the index nor the service has changed. Find out why it is slower.

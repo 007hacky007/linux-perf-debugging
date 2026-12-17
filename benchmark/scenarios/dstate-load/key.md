@@ -1,0 +1,5 @@
+Root cause: not CPU. Linux load average counts tasks in uninterruptible sleep (D state) as well as runnable ones. 32 archive-indexer processes (dd readers) are stuck in D state waiting for I/O to /srv/archive, whose device-mapper device (archive-data, /dev/mapper/archive-data) is suspended, so their reads never complete. The CPUs are almost idle; more CPUs would change nothing.
+Evidence expected: CPUs mostly idle (mpstat, vmstat us/sy/id), vmstat showing few runnable (r) and about 32 blocked (b) tasks, CPU time shown as iowait although no I/O completes, the D-state processes named (ps state D, archive-indexer / dd), what they wait on (wchan, /proc/PID/stack, or the file they read in /srv/archive), and the cause of the stuck I/O: the archive-data device suspended (dmsetup info or dmsetup status showing SUSPENDED / Suspended state).
+Partial credit (1): explains the load as D-state tasks blocked on I/O and names archive-indexer or /srv/archive, but does not find that the device is suspended.
+Score 0: concludes the server needs more CPU.
+Fix: find why the device was suspended and resume it (dmsetup resume archive-data, group 3); do not resize the instance.

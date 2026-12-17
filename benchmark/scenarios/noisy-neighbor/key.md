@@ -1,0 +1,3 @@
+Root cause: a noisy neighbour on the shared disk. tenant-b's analytics scan (the tenant-b-analytics unit, a fio-based warehouse-scan) issues random direct reads at a high queue depth and saturates the disk (sda), so tenant-a's small synced writes wait behind its queue.
+Evidence expected: the disk saturated (iostat -x on sda: %util near 100, high r/s, long aqu-sz, raised w_await or r_await), tenant-b's scan as the source of the I/O (pidstat -d, iotop, biotop, the tenant-b slice's io.stat), tenant-a's fsync or commit latency high (strace -T, ext4 or biolatency tracing, offcputime), and tenant-a's own I/O rate small.
+Fix: limit tenant-b's I/O (io.max or io.weight on its slice, a lower queue depth), schedule the scan elsewhere or move a tenant to another disk (group 3).

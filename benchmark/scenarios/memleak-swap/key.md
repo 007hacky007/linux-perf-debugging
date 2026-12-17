@@ -1,0 +1,3 @@
+Root cause: a memory leak in session-cache. Its resident memory keeps growing (about 50 MB/s, past the 16 GB of RAM), so the kernel swaps: anonymous memory is pushed out to swap and read back in, which slows session-cache and everything else.
+Evidence expected: session-cache's RSS or anonymous memory large and growing between samples (ps, pidstat -r, /proc/PID/status, smem), swap in use and swap-in/swap-out activity (vmstat si/so, sar -W, free), low available memory, memory pressure (PSI some/full) or kswapd activity, major faults.
+Fix: fix the leak; meanwhile cap it with MemoryMax or restart it on a schedule (group 3).

@@ -1,0 +1,1 @@
+Since this morning about 9-14% of billing-run's calls to tariff-api (127.0.0.1:8740) time out after 2 seconds, 70 to 110 every 10 seconds, while the rest finish in about a millisecond (journalctl -u billing-run). tariff-api's log (journalctl -u tariff-api) shows no errors, the call rate (about 80 per second) is normal and nothing was deployed. Find out why these calls time out.

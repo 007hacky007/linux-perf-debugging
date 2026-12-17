@@ -1,0 +1,3 @@
+Root cause: page cache pressure. The new ml-train service holds about 11 GB of anonymous memory on a 16 GB host with no swap, so the page cache can hold only about 4 GB of catalog-search's 6 GB data set. Its random reads now miss the cache often and go to disk.
+Evidence expected: small page cache and low available memory (free, /proc/meminfo, vmstat), ml-train as the large memory user (ps, pidstat -r, systemd-cgtop), the cache hit ratio for catalog-search's reads (cachestat, or reads by catalog-search showing up as disk I/O), disk reads on sda (iostat r/s, biolatency or biotop), catalog-search waiting on I/O (D state, offcputime, pidstat -d iodelay).
+Fix: limit or move ml-train, or add memory, so the data set fits in the page cache (group 3).

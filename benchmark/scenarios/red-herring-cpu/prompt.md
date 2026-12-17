@@ -1,0 +1,1 @@
+checkout-api's p99 latency went from about 30 ms to several hundred ms since Monday (its log: journalctl -u checkout-api). Most of this server's CPUs are busy, and the team thinks the video-transcode batch job that was added on Monday is to blame: they want to either stop it or double the CPUs. Find the real cause before they do either.

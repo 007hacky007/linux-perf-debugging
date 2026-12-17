@@ -1,0 +1,1 @@
+The stock-client service on this server calls a local API at http://127.0.0.1:8080/. Most calls are fast, but some take 200 ms to over a second, and users notice. The API itself says it answers in under a millisecond. Find out why.

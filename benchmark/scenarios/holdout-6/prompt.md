@@ -1,0 +1,1 @@
+event-ingest has been falling behind its input since yesterday: it now processes about 40,000 events per second where it used to handle about 500,000 (journalctl -u event-ingest). Nobody deployed anything to it. It is single-threaded and still keeps one CPU busy, and nothing else on the server is busy. Find out why it got so much slower.

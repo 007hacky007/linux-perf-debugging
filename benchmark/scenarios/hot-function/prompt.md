@@ -1,0 +1,1 @@
+pricing-engine's throughput dropped from about 45,000 to about 10,500 price quotes per second after release 2.4 (its log: journalctl -u pricing-engine). It is a single-threaded, CPU-bound service and the release did not change the hardware or the load. Find where its CPU time goes now, down to the function, and why.

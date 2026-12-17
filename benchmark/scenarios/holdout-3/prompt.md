@@ -1,0 +1,1 @@
+session-api's p99 latency is about 200 ms and its slowest requests take about 250 ms, while its median is about 1 ms (journalctl -u session-api). The server is more than 90% idle, and session-api uses only about a fifth of one CPU. Find what delays the slow requests.

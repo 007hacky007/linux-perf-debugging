@@ -1,0 +1,1 @@
+notify-mailer sends the messages that notify-api queues in its spool directory, /var/spool/notify-mailer. Messages used to go out within half a second of being queued; now the median delay is about 1.2 s and p99 about 2.5 s (journalctl -u notify-mailer). Only about 20 messages per second arrive, yet notify-mailer keeps a whole CPU busy. Find out why.

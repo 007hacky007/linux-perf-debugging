@@ -1,0 +1,1 @@
+tile-render's throughput on this 8-vCPU VM dropped overnight from about 425 to about 200 tiles per second (journalctl -u tile-render). It runs 8 CPU-bound workers, one per vCPU; the code, its input and the VM's size have not changed. The CPUs are all at 100% and the load average is about 8, so the team wants to resize the VM to 16 vCPUs. Find out why it got slower before they do.

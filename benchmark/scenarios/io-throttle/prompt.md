@@ -1,0 +1,1 @@
+media-ingest stores uploaded files on this server, but each 64 MB upload now takes about 17 seconds to store (journalctl -u media-ingest). The disk is an SSD that does hundreds of MB/s, and other programs on the server write quickly. Find out why media-ingest is so slow.

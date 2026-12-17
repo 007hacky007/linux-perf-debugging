@@ -1,0 +1,3 @@
+Root cause: the container's memory limit is too small. thumbnailer runs with a 256 MiB limit (memory.max of its cgroup, docker --memory=256m) but some of its jobs need about 380 MiB, so the kernel's cgroup OOM killer kills its python process; Docker then restarts the container.
+Evidence expected: OOM kills in the kernel log (dmesg or journalctl -k: "Memory cgroup out of memory: Killed process ... python3"), the cgroup's memory.events oom_kill count rising or docker inspect showing OOMKilled true, exit code 137 and a rising RestartCount, the 256 MiB limit (docker inspect HostConfig.Memory or memory.max), and the job sizes from the container's logs.
+Fix: raise the container's memory limit above the largest job, or make the large jobs use less memory (group 3).

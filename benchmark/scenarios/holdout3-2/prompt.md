@@ -1,0 +1,1 @@
+search-indexer re-indexes our document store (about 6,000 documents) in a continuous loop. It used to index about 65,000 documents per second; now it manages about 2,800 (journalctl -u search-indexer), although it uses only about a third of one CPU and the server is mostly idle. Nothing was deployed and the documents have not changed. Find out why it is so slow.
