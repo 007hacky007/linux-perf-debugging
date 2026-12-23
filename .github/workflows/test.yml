@@ -1,0 +1,30 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install dash, gawk, mawk, busybox and shellcheck
+        run: sudo apt-get update && sudo apt-get install -y dash gawk mawk busybox shellcheck
+      - name: Guard tests with every awk
+        run: |
+          AWK=gawk dash tests/guard.sh
+          AWK=mawk dash tests/guard.sh
+          AWK="busybox awk" dash tests/guard.sh
+      - name: Shellcheck
+        run: shellcheck -S error tests/guard.sh skills/linux-perf-debugging/guard/guard.sh skills/linux-perf-debugging/scripts/*.sh
+
+  macos:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Guard tests with the system awk
+        run: sh tests/guard.sh
