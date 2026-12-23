@@ -211,6 +211,7 @@ Good first messages:
   first-minute checks), `cgroup-stats.sh` (throttling, limits, OOM kills and pressure of a cgroup),
   `collect-evidence.sh` (a bounded evidence bundle) and `compare-evidence.sh` (two bundles side by side).
 - **The command guard and command log** (`guard/guard.sh`): POSIX shell and awk, no dependencies.
+  Its tests run with `sh tests/guard.sh` and never execute the commands they check.
 - **Sources for every statement** in `references/sources.md`: book chapter and section, blog post, or talk with a
   timestamp. Claims about Linux after Gregg's material are marked and were checked on Ubuntu 24.04, kernel 6.8.
 
@@ -260,4 +261,4 @@ bcc, bpftrace, perf and perf-tools. Ideas from seven community skills were compa
 them was better, its idea was merged in and credited. Text adapted from MIT-licensed skills keeps their notices in
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
-MIT license, see [LICENSE](LICENSE). Version 1.1.0 (lite: 1.0.0).
+MIT license, see [LICENSE](LICENSE). Version 1.1.1 (lite: 1.0.1).
