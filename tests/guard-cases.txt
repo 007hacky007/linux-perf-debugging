@@ -1,0 +1,108 @@
+# VERDICT | COMMAND, one case per line. The verdict is what `guard.sh check` must answer.
+# Blank lines and lines that start with # are skipped. \n in a command is a newline.
+
+# --- Read-only work is not interrupted
+allow | uptime
+allow | vmstat 1 10
+allow | iostat -xz 1 5
+allow | cat /proc/pressure/io
+allow | ps -eo pid,stat,wchan:32,cmd | awk '$2 ~ /D/'
+allow | journalctl -u nginx --since "1 hour ago" --no-pager | tail -50
+allow | sysctl net.core.somaxconn
+allow | systemctl status nginx
+allow | ss -tanp | head
+allow | perf report -i /tmp/perf.data --stdio | head -40
+allow | bpftrace -l 'tracepoint:block:*'
+allow | echo "perf record -a" > /dev/null
+allow | grep -r 'systemctl restart' /tmp/notes
+allow | dmsetup info
+allow | tcpdump -r /tmp/capture.pcap -nn | head
+
+# --- Rule 1: tracing must stop within the limit
+deny  | strace -p 1234
+allow | timeout 10 strace -c -p 1234
+deny  | timeout 60 strace -c -p 1234
+deny  | timeout 0 strace -p 1234
+deny  | timeout $T strace -p 1234
+allow | perf record -F 99 -a -g -o - -- sleep 10 | perf report -i - --stdio | head
+deny  | perf record -F 99 -a -g -o - -- sleep 30 | perf report -i - --stdio
+deny  | perf top
+deny  | bpftrace -e 'kprobe:vfs_read { @[comm] = count(); }'
+allow | bpftrace -e 'kprobe:vfs_read { @[comm] = count(); } interval:s:5 { exit(); }'
+deny  | bpftrace -e 'kprobe:vfs_read { @[comm] = count(); } interval:s:60 { exit(); }'
+allow | runqlat-bpfcc 5 2
+deny  | runqlat-bpfcc 5 10
+deny  | execsnoop-bpfcc
+allow | offcputime-bpfcc -p 1234 5
+deny  | tcpdump -i eth0 -nn port 443
+allow | timeout 5 tcpdump -i eth0 -nn -c 100 port 443
+deny  | cat /sys/kernel/debug/tracing/trace_pipe
+
+# --- An outer timeout counts only where it really stops the command
+allow | timeout 5 sh -c 'strace -c -p 1234'
+allow | sudo timeout 5 strace -c -p 1234
+deny  | timeout 5 ssh web1 'strace -p 1234'
+allow | ssh web1 'timeout 5 strace -c -p 1234'
+deny  | timeout 5 setsid strace -p 1234
+deny  | watch -n 5 'timeout 5 strace -c -p 1234'
+
+# --- Wrappers do not hide a tracer
+deny  | sudo -u root strace -p 1234
+deny  | env LANG=C strace -p 1234
+deny  | nice -n 19 strace -p 1234
+deny  | ionice -c 3 strace -p 1234
+deny  | ionice -c idle strace -p 1234
+deny  | taskset -c 0-3 perf top -p 1234
+deny  | chrt -b 0 strace -p 1234
+allow | nice -n 19 timeout 5 strace -c -p 1234
+deny  | nsenter -t 1 -m strace -p 1234
+deny  | echo 1234 | xargs strace -p
+deny  | find /proc -maxdepth 1 -name 1234 -exec strace -p 1234 ;
+deny  | eval "strace -p 1234"
+deny  | echo $(strace -p 1234)
+deny  | true && strace -p 1234
+deny  | if true; then strace -p 1234; fi
+
+# --- Rule 2: a tracing command writes only to /tmp, a mktemp directory or a pipe
+allow | timeout 5 strace -o /tmp/trace.txt -p 1234
+deny  | timeout 5 strace -o /root/trace.txt -p 1234
+deny  | timeout 5 strace -o /tmp/../root/trace.txt -p 1234
+deny  | perf record -a -- sleep 5
+allow | perf record -a -o /tmp/perf.data -- sleep 5
+allow | D=$(mktemp -d); perf record -a -o "$D/perf.data" -- sleep 5
+deny  | timeout 5 strace -p 1234 2> trace.log && cat trace.log > /var/lib/trace.log
+
+# --- Rule 3: changes to the system need approval
+ask   | sysctl -w vm.swappiness=10
+ask   | echo 1 > /proc/sys/vm/drop_caches
+ask   | echo 1 | sudo tee /proc/sys/vm/drop_caches
+ask   | echo mq-deadline > /sys/block/sda/queue/scheduler
+ask   | echo x >> /etc/sysctl.conf
+ask   | systemctl restart nginx
+ask   | kill -9 1234
+ask   | tc qdisc del dev eth0 root
+ask   | ip link set eth0 down
+ask   | iptables -F
+ask   | nft flush ruleset
+ask   | apt-get install -y bpftrace
+ask   | mount -o remount,rw /
+ask   | dmsetup resume archive-data
+ask   | docker exec web sh
+ask   | kubectl delete pod web-1
+ask   | perf probe --add tcp_sendmsg
+ask   | reboot
+ask   | renice -n 5 -p 1234
+ask   | ionice -c 3 -p 1234
+ask   | ionice -c idle -p 1234
+ask   | taskset -cp 0-3 1234
+ask   | chrt -f -p 50 1234
+ask   | ssh web1 'systemctl restart nginx'
+ask   | sudo sh -c 'echo 1 > /proc/sys/vm/drop_caches'
+ask   | uptime; reboot
+ask   | uptime\nreboot
+
+# --- What it cannot read, it does not let through
+ask   | $CMD 1234
+ask   | echo reboot | sh
+ask   | systemd-run --scope strace -p 1234
+allow | sleep 100 & kill %1
