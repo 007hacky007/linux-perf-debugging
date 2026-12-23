@@ -267,7 +267,11 @@ function segment(T, Q, L, a, z, bound, depth,   k, b, d, k2, first, trace, tname
         }
         if (b == "nice" || b == "ionice" || b == "stdbuf" || b == "chrt" || b == "taskset") {
             # a wrapper only when it starts a command; with -p it acts on a running process (checked below)
-            pp = 0; for (k2 = k + 1; k2 <= z; k2++) if (T[k2] ~ /^-[a-zA-Z]*p[a-zA-Z]*$/ || T[k2] ~ /^--pid/) pp = 1
+            # only its own options count: in "nice -n 19 strace -p 1" the -p belongs to strace
+            pp = 0; for (k2 = k + 1; k2 <= z && (T[k2] ~ /^-/ || T[k2] ~ /^[0-9][0-9,x.-]*$/); k2++) {
+                if (T[k2] ~ /^-[a-zA-Z]*p[a-zA-Z]*$/ || T[k2] ~ /^--pid/) pp = 1
+                if (T[k2] ~ /^-[nNcCt]$/) k2++
+            }
             if (pp) break
             k++; while (k <= z && (T[k] ~ /^-/ || T[k] ~ /^[0-9][0-9,x.-]*$/)) { if (T[k] ~ /^-[nNcCt]$/) k++; k++ } continue
         }
