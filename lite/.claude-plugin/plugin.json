@@ -1,6 +1,6 @@
 {
   "name": "linux-perf-debugging-lite",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "A short, fixed-procedure version of linux-perf-debugging for small local models: one triage, one collector script per problem class that prints its suspects and the commands that confirm them, a stop test and a fixed answer form",
   "author": { "name": "007hacky007" },
   "homepage": "https://github.com/007hacky007/linux-perf-debugging",
