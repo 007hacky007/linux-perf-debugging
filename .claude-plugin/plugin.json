@@ -1,6 +1,6 @@
 {
   "name": "linux-perf-debugging",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Diagnose slow or overloaded Linux servers, VMs, containers and Kubernetes the methodical way: triage, USE and TSA methods, perf, eBPF and flame graphs, and a root-cause report",
   "author": {
     "name": "007hacky007"
